@@ -9,96 +9,112 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- background:radial-gradient(circle,#202b58,#050713);
+ min-height:100vh;
+ padding:20px;
+ background:radial-gradient(circle at top,#202b58,#050713 75%);
  color:white;
  font-family:Arial,sans-serif;
  text-align:center;
- padding:18px;
 }
 h1{
  color:#48eaff;
- font-size:36px;
- text-shadow:0 0 20px cyan;
+ font-size:34px;
+ text-shadow:0 0 18px #00cfff;
+ margin:12px 0;
 }
+.subtitle{color:#b9c9e8}
 .panel{
  background:#111a31;
  border:1px solid #48eaff;
  border-radius:18px;
- padding:15px;
+ padding:18px;
  margin:15px auto;
- max-width:500px;
+ max-width:450px;
 }
 button{
- cursor:pointer;
- border-radius:13px;
+ border:0;
+ border-radius:12px;
  padding:13px;
  font-size:16px;
-}
-.play{
- width:100%;
- background:linear-gradient(90deg,#24d6e9,#7777ff);
- border:0;
+ cursor:pointer;
  font-weight:bold;
 }
 .themes{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:8px;
+ gap:9px;
 }
 .theme{
  background:#172443;
  color:white;
  border:1px solid #48eaff;
 }
+.theme.active{background:#087c9b}
 .stats{
  display:flex;
  justify-content:space-around;
  color:#48eaff;
+ font-weight:bold;
 }
-.target{
- font-size:65px;
- padding:15px;
+.peek{
+ font-size:75px;
+ padding:20px;
+ min-height:130px;
 }
 .grid{
  display:grid;
- grid-template-columns:repeat(3,1fr);
+ grid-template-columns:repeat(4,1fr);
  gap:10px;
  max-width:450px;
- margin:auto;
+ margin:15px auto;
 }
 .card{
- height:105px;
+ height:90px;
  background:linear-gradient(145deg,#263b69,#10172e);
  border:2px solid #48eaff;
  color:white;
  font-size:35px;
- transition:.3s;
+ box-shadow:0 0 10px #153c75;
+ transition:transform .2s;
 }
-.card:active{
- transform:scale(.9);
+.card:active{transform:scale(.94)}
+.card.correct{background:#087c54}
+.card.wrong{background:#922e47}
+.card:disabled{cursor:default}
+.play{
+ width:100%;
+ background:linear-gradient(90deg,#24d6e9,#7777ff);
+ color:#071024;
+ margin-top:12px;
 }
-.hidden{display:none!important}
+.hidden{display:none}
+.message{
+ color:#ffe77a;
+ min-height:25px;
+ font-weight:bold;
+}
+@media(max-width:380px){
+ .card{height:75px;font-size:29px}
+ h1{font-size:28px}
+}
 </style>
 </head>
 
 <body>
 
-<h1>◉ ONE CARD PEEK</h1>
-<p>Remember the card. Find the match.</p>
+<h1>ONE CARD PEEK</h1>
+<p class="subtitle">Remember the card. Find the match!</p>
 
-<section id="home">
-
-<div class="panel">
+<section id="home" class="panel">
 <h3>CHOOSE YOUR THEME</h3>
 
 <div class="themes">
-<button class="theme" onclick="setTheme('animals')">🐾 Animals</button>
-<button class="theme" onclick="setTheme('space')">🚀 Space</button>
-<button class="theme" onclick="setTheme('food')">🍓 Food</button>
-<button class="theme" onclick="setTheme('ocean')">🌊 Ocean</button>
-<button class="theme" onclick="setTheme('vehicles')">🏎️ Vehicles</button>
-<button class="theme" onclick="setTheme('nature')">🌿 Nature</button>
-</div>
+<button class="theme active" onclick="setTheme('animals',this)">🐼 Animals</button>
+<button class="theme" onclick="setTheme('space',this)">🚀 Space</button>
+<button class="theme" onclick="setTheme('food',this)">🍕 Food</button>
+<button class="theme" onclick="setTheme('ocean',this)">🌊 Ocean</button>
+<button class="theme" onclick="setTheme('vehicles',this)">🚗 Vehicles</button>
+<button class="theme" onclick="setTheme('nature',this)">🌳 Nature</button>
 </div>
 
 <button class="play" onclick="startGame()">▶ START GAME</button>
@@ -107,180 +123,159 @@ button{
 <section id="game" class="hidden">
 
 <div class="panel stats">
-<div>SCORE<br><b id="score">0</b></div>
-<div>STREAK<br><b id="streak">0</b></div>
-<div>TIER<br><b id="tier">1</b></div>
-<div>❤️<br><b id="lives">3</b></div>
+<span>⭐ Score: <b id="score">0</b></span>
+<span>🔥 Streak: <b id="streak">0</b></span>
+<span>❤️ Lives: <b id="lives">3</b></span>
 </div>
 
 <div class="panel">
-<h3>MEMORIZE THIS CARD</h3>
-<div class="target" id="target">🐱</div>
-<p>Find the matching card!</p>
+<h3 id="roundTitle">MEMORISE THIS CARD!</h3>
+<div class="peek" id="peek">🐼</div>
+<p id="instruction">Remember this card!</p>
 </div>
 
 <div class="grid" id="grid"></div>
+<p class="message" id="message"></p>
 
-<h3 id="message">Find the match!</h3>
-
-<button onclick="startGame()">↻ RESTART</button>
-<button onclick="goHome()">⌂ HOME</button>
+<button class="play" onclick="startGame()">↻ RESTART GAME</button>
+<button class="theme" onclick="goHome()">HOME</button>
 
 </section>
 
-<section id="over" class="hidden panel">
-<h1>GAME OVER</h1>
-<h2>YOUR SCORE</h2>
-<h1 id="final">0</h1>
+<section id="over" class="panel hidden">
+<h2>🏆 GAME OVER</h2>
+<h3>Your final score</h3>
+<h1 id="finalScore">0</h1>
 <button class="play" onclick="startGame()">PLAY AGAIN</button>
-<button onclick="goHome()">HOME</button>
+<button class="theme" onclick="goHome()">HOME</button>
 </section>
 
 <script>
-
 const decks={
-animals:["🐱","🐶","🦊","🐼","🐸","🦁","🐰","🐯","🐨","🐧"],
-space:["🚀","🪐","🌙","⭐","👽","☄️","🛸","🌎","🌟","🌞"],
-food:["🍓","🍕","🍔","🍉","🍩","🍒","🍟","🍪","🍇","🍦"],
-ocean:["🐬","🦈","🐙","🐠","🦀","🐢","🐳","🦭","🦑","🐚"],
-vehicles:["🚗","🚕","🚙","🚌","🏎️","🚓","🚑","🚒","🚲","✈️"],
-nature:["🌵","🌻","🌴","🍀","🌷","🌳","🍄","🌼","🌲","🌺"]
+ animals:["🐼","🦁","🐯","🐸","🐵","🐶","🐱","🐻"],
+ space:["🚀","🪐","🌙","⭐","☄️","👽","🌍","🛸"],
+ food:["🍕","🍔","🍟","🍩","🍎","🍉","🍓","🍦"],
+ ocean:["🐬","🦈","🐙","🐠","🦀","🐳","🦑","🐢"],
+ vehicles:["🚗","🚕","🚙","🚌","🚓","🚑","🚀","🏎️"],
+ nature:["🌳","🌻","🌵","🍀","🌺","🍁","🌴","🌷"]
 };
 
 let theme="animals";
-let score=0;
-let streak=0;
-let lives=3;
+let score=0,streak=0,lives=3;
 let target="";
-let locked=false;
+let locked=true;
+let round=0;
+let timer;
 
-function setTheme(t){
- theme=t;
+function setTheme(name,button){
+ theme=name;
+ document.querySelectorAll(".theme").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
 }
 
-function shuffle(a){
- return [...a].sort(()=>Math.random()-.5);
-}
-
-function startGame(){
-
- score=0;
- streak=0;
- lives=3;
- locked=false;
-
+function show(id){
  document.getElementById("home").classList.add("hidden");
- document.getElementById("over").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
-
- update();
- newRound();
-}
-
-function update(){
-
- document.getElementById("score").textContent=score;
- document.getElementById("streak").textContent=streak;
- document.getElementById("tier").textContent=1+Math.floor(score/50);
- document.getElementById("lives").textContent=lives;
-
-}
-
-function newRound(){
-
- locked=false;
-
- let deck=decks[theme];
-
- target=deck[Math.floor(Math.random()*deck.length)];
-
- document.getElementById("target").textContent=target;
-
- let others=shuffle(deck.filter(x=>x!==target)).slice(0,7);
-
- let cards=shuffle([...others,target]);
-
- let grid=document.getElementById("grid");
-
- grid.innerHTML="";
-
- cards.forEach(emoji=>{
-
- let card=document.createElement("button");
-
- card.className="card";
- card.textContent="✦";
-
- card.onclick=()=>pickCard(card,emoji);
-
- grid.appendChild(card);
-
- });
-
-}
-
-function pickCard(card,emoji){
-
- if(locked||card.dataset.open)return;
-
- card.dataset.open="true";
- card.textContent=emoji;
-
- if(emoji===target){
-
- locked=true;
- card.style.borderColor="#66ffb0";
-
- streak++;
-
- score+=10+(streak-1)*2;
-
- update();
-
- document.getElementById("message").textContent="✓ CORRECT! + POINTS";
-
- setTimeout(newRound,900);
-
- }else{
-
- card.style.borderColor="#ff6688";
-
- streak--;
- if(streak<0)streak=0;
-
- lives--;
-
- update();
-
- document.getElementById("message").textContent="WRONG! TRY AGAIN";
-
- if(lives<=0){
-
- locked=true;
-
- setTimeout(()=>{
-
  document.getElementById("game").classList.add("hidden");
- document.getElementById("over").classList.remove("hidden");
-
- document.getElementById("final").textContent=score;
-
- },700);
-
- }
-
- }
-
+ document.getElementById("over").classList.add("hidden");
+ document.getElementById(id).classList.remove("hidden");
 }
 
 function goHome(){
-
- document.getElementById("game").classList.add("hidden");
- document.getElementById("over").classList.add("hidden");
- document.getElementById("home").classList.remove("hidden");
-
+ clearTimeout(timer);
+ show("home");
 }
 
+function updateStats(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("lives").textContent=lives;
+}
+
+function startGame(){
+ clearTimeout(timer);
+ score=0;
+ streak=0;
+ lives=3;
+ round=0;
+ updateStats();
+ show("game");
+ nextRound();
+}
+
+function shuffle(array){
+ return array.sort(()=>Math.random()-.5);
+}
+
+function nextRound(){
+ if(lives<=0){
+  endGame();
+  return;
+ }
+
+ round++;
+ locked=true;
+
+ const deck=decks[theme];
+ target=deck[Math.floor(Math.random()*deck.length)];
+
+ document.getElementById("roundTitle").textContent="MEMORISE THIS CARD!";
+ document.getElementById("peek").textContent=target;
+ document.getElementById("instruction").textContent="Look carefully...";
+ document.getElementById("message").textContent="";
+
+ const cards=shuffle([...deck]);
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+
+ cards.forEach((emoji,index)=>{
+  const button=document.createElement("button");
+  button.className="card";
+  button.textContent="❔";
+  button.onclick=()=>chooseCard(button,emoji);
+  grid.appendChild(button);
+ });
+
+ timer=setTimeout(()=>{
+  document.getElementById("peek").textContent="❔";
+  document.getElementById("roundTitle").textContent="FIND YOUR CARD!";
+  document.getElementById("instruction").textContent="Tap the matching card!";
+  locked=false;
+ },1800);
+}
+
+function chooseCard(button,emoji){
+ if(locked || button.disabled)return;
+
+ locked=true;
+ button.textContent=emoji;
+ button.disabled=true;
+
+ if(emoji===target){
+  button.classList.add("correct");
+  score+=10;
+  streak++;
+  document.getElementById("message").textContent="✨ CORRECT! +10 POINTS";
+ }else{
+  button.classList.add("wrong");
+  lives--;
+  streak=0;
+  document.getElementById("message").textContent="❌ WRONG! TRY AGAIN";
+ }
+
+ updateStats();
+
+ if(lives<=0){
+  timer=setTimeout(endGame,1000);
+ }else{
+  timer=setTimeout(nextRound,1100);
+ }
+}
+
+function endGame(){
+ clearTimeout(timer);
+ document.getElementById("finalScore").textContent=score;
+ show("over");
+}
 </script>
 
 </body>
