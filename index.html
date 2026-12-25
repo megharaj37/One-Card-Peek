@@ -480,7 +480,7 @@ button:active{
 
   <button class="option" onclick="selectMode('shuffle')">
    🔀 PEEK & SHUFFLE
-   /* PEEK AND SHUFFLE MODE */
+   * PEEK AND SHUFFLE MODE */
 
 if(mode==="shuffle"){
 
@@ -510,53 +510,12 @@ if(mode==="shuffle"){
 
    if(step<4){
 
-    playSound("flip");
+    playSound
+  </button>
 
-    const shift=1+Math.floor(Math.random()*3);
+ </div>
 
-    buttons.forEach((button,index)=>{
-
-     const newPosition=(index+shift)%8;
-
-     button.style.transition=
-      "left 0.8s ease-in-out, top 0.8s ease-in-out";
-
-     button.style.left=positions[newPosition][0]+"%";
-     button.style.top=positions[newPosition][1]+"%";
-
-    });
-
-    step++;
-
-    timer=setTimeout(shuffleStep,1100);
-
-   }else{
-
-    buttons.forEach(button=>{
-
-     button.classList.remove("revealed");
-     button.classList.add("back");
-     button.textContent="❔";
-     button.style.transition="";
-
-    });
-
-    document.getElementById("instruction").textContent="FIND THE MATCH";
-
-    document.getElementById("message").textContent=
-     "The shuffle is complete! Find the target.";
-
-    locked=false;
-
-   }
-
-  }
-
-  shuffleStep();
-
- },3000);
-
-}
+ <button class="secondary" onclick="showScreen('welcome')">
   ← BACK
  </button>
 
