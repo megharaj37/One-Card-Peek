@@ -480,12 +480,83 @@ button:active{
 
   <button class="option" onclick="selectMode('shuffle')">
    🔀 PEEK & SHUFFLE
-   <small>See all eight cards for 3 seconds. The cards then change positions. Find the target.</small>
-  </button>
+   /* PEEK AND SHUFFLE MODE */
 
- </div>
+if(mode==="shuffle"){
 
- <button class="secondary" onclick="showScreen('welcome')">
+ document.getElementById("instruction").textContent="MEMORISE BEFORE SHUFFLE!";
+
+ document.getElementById("message").textContent=
+  "Watch carefully! The cards will slowly shuffle.";
+
+ buttons.forEach(button=>{
+
+  button.classList.remove("back");
+  button.classList.add("revealed");
+  button.textContent=button.dataset.card;
+
+ });
+
+ timer=setTimeout(()=>{
+
+  document.getElementById("instruction").textContent="WATCH THE SHUFFLE!";
+
+  document.getElementById("message").textContent=
+   "Follow the cards as they move!";
+
+  let step=0;
+
+  function shuffleStep(){
+
+   if(step<4){
+
+    playSound("flip");
+
+    const shift=1+Math.floor(Math.random()*3);
+
+    buttons.forEach((button,index)=>{
+
+     const newPosition=(index+shift)%8;
+
+     button.style.transition=
+      "left 0.8s ease-in-out, top 0.8s ease-in-out";
+
+     button.style.left=positions[newPosition][0]+"%";
+     button.style.top=positions[newPosition][1]+"%";
+
+    });
+
+    step++;
+
+    timer=setTimeout(shuffleStep,1100);
+
+   }else{
+
+    buttons.forEach(button=>{
+
+     button.classList.remove("revealed");
+     button.classList.add("back");
+     button.textContent="❔";
+     button.style.transition="";
+
+    });
+
+    document.getElementById("instruction").textContent="FIND THE MATCH";
+
+    document.getElementById("message").textContent=
+     "The shuffle is complete! Find the target.";
+
+    locked=false;
+
+   }
+
+  }
+
+  shuffleStep();
+
+ },3000);
+
+}
   ← BACK
  </button>
 
