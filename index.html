@@ -9,7 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%230d1020'/%3E%3Ccircle cx='50' cy='50' r='37' fill='none' stroke='%2348efff' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23000' stroke='%23935cff' stroke-width='5'/%3E%3C/svg%3E">
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
 
 body{
  margin:0;
@@ -25,8 +27,13 @@ button{
  -webkit-tap-highlight-color:transparent;
 }
 
-button:active{transform:scale(.96)}
-.hidden{display:none!important}
+button:active{
+ transform:scale(.96);
+}
+
+.hidden{
+ display:none!important;
+}
 
 .screen{
  min-height:100vh;
@@ -129,8 +136,13 @@ button:active{transform:scale(.96)}
  animation:pulse 2s infinite;
 }
 
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.12)}
+}
 
 /* MODES */
 
@@ -187,8 +199,13 @@ button:active{transform:scale(.96)}
  border:2px solid #4cf3ff;
 }
 
-.theme-icon{font-size:29px}
-.theme-name{font-weight:bold}
+.theme-icon{
+ font-size:29px;
+}
+
+.theme-name{
+ font-weight:bold;
+}
 
 .theme-description{
  display:block;
@@ -197,7 +214,7 @@ button:active{transform:scale(.96)}
  margin-top:4px;
 }
 
-/* GAME */
+/* GAME TOP BAR */
 
 .topbar{
  width:100%;
@@ -210,9 +227,21 @@ button:active{transform:scale(.96)}
  color:#55efff;
 }
 
-.stat{text-align:center}
-.stat strong{display:block;font-size:20px}
-.lives{color:#ff526d;letter-spacing:2px}
+.stat{
+ text-align:center;
+}
+
+.stat strong{
+ display:block;
+ font-size:20px;
+}
+
+.lives{
+ color:#ff526d;
+ letter-spacing:2px;
+}
+
+/* CIRCULAR GAME BOARD */
 
 .game-area{
  width:100%;
@@ -234,6 +263,8 @@ button:active{transform:scale(.96)}
  overflow:hidden;
 }
 
+/* CENTRE TARGET - ALWAYS VISIBLE */
+
 .target-box{
  position:absolute;
  left:50%;
@@ -252,7 +283,9 @@ button:active{transform:scale(.96)}
  z-index:5;
 }
 
-.target-icon{font-size:clamp(34px,10vw,42px)}
+.target-icon{
+ font-size:clamp(34px,10vw,42px);
+}
 
 .target-label{
  color:#49e8e9;
@@ -260,6 +293,8 @@ button:active{transform:scale(.96)}
  font-weight:bold;
  margin-top:3px;
 }
+
+/* EIGHT CIRCULAR CARDS */
 
 .slot{
  position:absolute;
@@ -271,7 +306,11 @@ button:active{transform:scale(.96)}
  border:2px solid #71849d;
  border-radius:13px;
  background:repeating-linear-gradient(
-  45deg,#26374c,#26374c 6px,#1b2a3e 6px,#1b2a3e 12px
+  45deg,
+  #26374c,
+  #26374c 6px,
+  #1b2a3e 6px,
+  #1b2a3e 12px
  );
  color:white;
  font-size:27px;
@@ -282,7 +321,9 @@ button:active{transform:scale(.96)}
  z-index:2;
 }
 
-.slot.back{color:transparent}
+.slot.back{
+ color:transparent;
+}
 
 .slot.back:after{
  content:"";
@@ -311,7 +352,9 @@ button:active{transform:scale(.96)}
  box-shadow:0 0 15px #ff6587;
 }
 
-.slot:disabled{opacity:1}
+.slot:disabled{
+ opacity:1;
+}
 
 @keyframes flip{
  from{transform:translate(-50%,-50%) rotateY(90deg)}
@@ -363,8 +406,13 @@ button:active{transform:scale(.96)}
  box-shadow:0 0 25px #00bfff;
 }
 
-.popup h2{color:#4cecff}
-.popup button{margin-top:12px}
+.popup h2{
+ color:#4cecff;
+}
+
+.popup button{
+ margin-top:12px;
+}
 
 /* SETTINGS */
 
@@ -385,7 +433,10 @@ button:active{transform:scale(.96)}
 
 <body>
 
+<!-- WELCOME -->
+
 <section id="welcome" class="screen welcome">
+
  <div class="logo">ONE CARD PEEK</div>
  <p class="sub">FIND THE MATCH. MASTER YOUR MEMORY.</p>
 
@@ -395,14 +446,23 @@ button:active{transform:scale(.96)}
   <div class="core"></div>
  </div>
 
- <button class="primary" onclick="showScreen('modes')">▶ PLAY</button>
- <button class="secondary" onclick="openSettings()">⚙ SETTINGS</button>
+ <button class="primary" onclick="showScreen('modes')">
+  ▶ PLAY
+ </button>
+
+ <button class="secondary" onclick="openSettings()">
+  ⚙ SETTINGS
+ </button>
 
  <p class="sub">🏆 BEST SCORE: <span id="best">0</span></p>
+
 </section>
 
 
+<!-- MODE SELECTION -->
+
 <section id="modes" class="screen hidden">
+
  <div class="logo">SELECT MODE</div>
  <p class="sub">Choose your challenge</p>
 
@@ -419,22 +479,103 @@ button:active{transform:scale(.96)}
   </button>
 
   <button class="option" onclick="selectMode('shuffle')">
-  🔀 PEEK &amp; SHUFFLE
-  <small>Watch the cards as they slowly shuffle. Follow the target card!</small>
-</button>
-   Find the matching card!
-  </div>
+   🔀 PEEK & SHUFFLE
+   <small>See all eight cards for 3 seconds. The cards then change positions. Find the target.</small>
+  </button>
+
  </div>
 
- <button class="help-button" onclick="showHelp()">?</button>
- <button class="secondary" onclick="goHome()">⌂ HOME</button>
+ <button class="secondary" onclick="showScreen('welcome')">
+  ← BACK
+ </button>
+
 </section>
 
 
+<!-- THEME SELECTION -->
+
+<section id="themes" class="screen hidden">
+
+ <div class="logo">CHOOSE YOUR CARDS</div>
+ <p class="sub">Pick a theme</p>
+
+ <div class="theme-list" id="themeList"></div>
+
+ <button class="primary" onclick="beginGame()">
+  START GAME
+ </button>
+
+ <button class="secondary" onclick="showScreen('modes')">
+  ← BACK
+ </button>
+
+</section>
+
+
+<!-- GAME -->
+
+<section id="game" class="screen hidden">
+
+ <div class="topbar">
+
+  <div class="stat">
+   Score:
+   <strong id="score">0</strong>
+  </div>
+
+  <div class="stat">
+   Tier
+   <strong id="tier">1</strong>
+  </div>
+
+  <div class="stat">
+   <span id="lives" class="lives">🔴 🔴 🔴</span>
+   <strong id="chanceText">3 Chances</strong>
+  </div>
+
+ </div>
+
+ <div class="topbar" style="margin-top:12px">
+  <div id="streak">Streak: 0 (x1.0)</div>
+  <div id="modeName">CLASSIC</div>
+ </div>
+
+ <div class="game-area">
+
+  <h3 id="instruction" class="heading">FIND THE MATCH</h3>
+
+  <div class="arena" id="arena">
+
+   <div class="target-box">
+    <div class="target-icon" id="target">🐼</div>
+    <div class="target-label">TARGET</div>
+   </div>
+
+  </div>
+
+  <div class="game-message" id="message">
+   Find the matching card!
+  </div>
+
+ </div>
+
+ <button class="help-button" onclick="showHelp()">?</button>
+
+ <button class="secondary" onclick="goHome()">
+  ⌂ HOME
+ </button>
+
+</section>
+
+
+<!-- SETTINGS -->
+
 <section id="settings" class="screen hidden">
+
  <div class="logo">SETTINGS</div>
 
  <div class="panel">
+
   <div class="settings-row">
    <span>Sound effects</span>
    <input type="checkbox" id="soundToggle" checked>
@@ -444,120 +585,171 @@ button:active{transform:scale(.96)}
    <span>Background music</span>
    <input type="checkbox" id="musicToggle">
   </div>
+
  </div>
 
- <button class="secondary" onclick="showScreen('welcome')">← BACK</button>
+ <button class="secondary" onclick="showScreen('welcome')">
+  ← BACK
+ </button>
+
 </section>
 
 
+<!-- POPUP -->
+
 <div id="popupOverlay" class="overlay hidden">
+
  <div class="popup">
   <h2 id="popupTitle">GAME OVER</h2>
   <p id="popupText"></p>
   <button class="primary" id="popupButton">CONTINUE</button>
  </div>
+
 </div>
 
 
 <script>
 
+/* THEMES */
+
 const themes={
  animals:{
-  name:"Cute Animals",icon:"🐼",
+  name:"Cute Animals",
+  icon:"🐼",
   description:"Cats, dogs, pandas and more",
   cards:["🐼","🦁","🐯","🐸","🐵","🐶","🐱","🐻"]
  },
  space:{
-  name:"Space Voyage",icon:"🚀",
+  name:"Space Voyage",
+  icon:"🚀",
   description:"Planets, rockets and aliens",
   cards:["🚀","🪐","🌙","⭐","☄️","👽","🌍","🛸"]
  },
  food:{
-  name:"Tasty Food",icon:"🍕",
+  name:"Tasty Food",
+  icon:"🍕",
   description:"Fruits, sushi and burgers",
   cards:["🍕","🍔","🍟","🍩","🍎","🍉","🍓","🍦"]
  },
  ocean:{
-  name:"Ocean Life",icon:"🐬",
+  name:"Ocean Life",
+  icon:"🐬",
   description:"Fish and sea creatures",
   cards:["🐬","🦈","🐙","🐠","🦀","🐳","🦑","🐢"]
  },
  vehicles:{
-  name:"Vehicles",icon:"🚗",
+  name:"Vehicles",
+  icon:"🚗",
   description:"Cars, planes and more",
   cards:["🚗","🚕","🚙","🚌","🚓","🚑","🏎️","🚲"]
  },
  nature:{
-  name:"Nature",icon:"🌳",
+  name:"Nature",
+  icon:"🌳",
   description:"Flowers, trees and plants",
   cards:["🌳","🌻","🌵","🍀","🌺","🍁","🌴","🌷"]
  },
  sports:{
-  name:"Sports",icon:"⚽",
+  name:"Sports",
+  icon:"⚽",
   description:"Sports and trophies",
   cards:["⚽","🏀","🏈","🎾","🏐","🏓","🏆","🥇"]
  },
  fantasy:{
-  name:"Fantasy",icon:"🐉",
+  name:"Fantasy",
+  icon:"🐉",
   description:"Magic and mystery",
   cards:["🐉","🧙","🦄","🧚","🧛","🧞","🔮","🐲"]
  }
 };
 
+
+/* GAME STATE */
+
 let mode="classic";
 let theme="animals";
+
 let score=0;
 let streak=0;
 let lives=3;
 let round=0;
+
 let target="";
 let currentCards=[];
+
 let locked=true;
 let timer=null;
 let popupAction=null;
+
 let soundEnabled=true;
 let musicEnabled=false;
+
 let audioContext=null;
 let musicTimer=null;
 let musicStep=0;
 
 let best=Number(localStorage.getItem("ocpBest")||0);
+
 document.getElementById("best").textContent=best;
 
+
+/* CIRCULAR CARD POSITIONS */
+
 const positions=[
- [50,12],[76,24],[88,50],[76,76],
- [50,88],[24,76],[12,50],[24,24]
+ [50,12],
+ [76,24],
+ [88,50],
+ [76,76],
+ [50,88],
+ [24,76],
+ [12,50],
+ [24,24]
 ];
 
 
 /* AUDIO */
 
 function getAudio(){
+
  if(!audioContext){
   audioContext=new(window.AudioContext||window.webkitAudioContext)();
  }
- if(audioContext.state==="suspended")audioContext.resume();
+
+ if(audioContext.state==="suspended"){
+  audioContext.resume();
+ }
+
  return audioContext;
 }
 
 function tone(frequency,duration=.13,type="sine",volume=.09){
+
  if(!soundEnabled)return;
+
  try{
+
   const ctx=getAudio();
   const osc=ctx.createOscillator();
   const gain=ctx.createGain();
+
   osc.type=type;
   osc.frequency.value=frequency;
+
   gain.gain.setValueAtTime(volume,ctx.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+
   osc.connect(gain);
   gain.connect(ctx.destination);
+
   osc.start();
   osc.stop(ctx.currentTime+duration);
+
  }catch(e){}
+
 }
 
 function playSound(type){
+
  if(type==="flip")tone(360,.09);
  if(type==="correct"){
   tone(650,.13);
@@ -568,28 +760,39 @@ function playSound(type){
   tone(500,.13);
   setTimeout(()=>tone(750,.2),130);
  }
+
 }
 
 
-/* MUSIC */
+/* BACKGROUND MUSIC */
 
 function startMusic(){
+
  stopMusic();
+
  if(!musicEnabled)return;
 
  musicTimer=setInterval(()=>{
+
   if(!soundEnabled)return;
+
   const notes=[220,277,330,277,247,330,370,330];
+
   tone(notes[musicStep%notes.length],.35,"sine",.025);
+
   musicStep++;
+
  },550);
+
 }
 
 function stopMusic(){
+
  if(musicTimer){
   clearInterval(musicTimer);
   musicTimer=null;
  }
+
 }
 
 
@@ -600,7 +803,9 @@ document.getElementById("soundToggle").onchange=function(){
 };
 
 document.getElementById("musicToggle").onchange=function(){
+
  musicEnabled=this.checked;
+
  if(musicEnabled){
   soundEnabled=true;
   document.getElementById("soundToggle").checked=true;
@@ -608,6 +813,7 @@ document.getElementById("musicToggle").onchange=function(){
  }else{
   stopMusic();
  }
+
 };
 
 function openSettings(){
@@ -615,38 +821,54 @@ function openSettings(){
 }
 
 
-/* SCREENS */
+/* SCREEN CONTROL */
 
 function showScreen(id){
+
  clearTimeout(timer);
+
  document.querySelectorAll(".screen").forEach(screen=>{
   screen.classList.add("hidden");
  });
+
  document.getElementById(id).classList.remove("hidden");
- if(id!=="game")locked=true;
+
+ if(id!=="game"){
+  locked=true;
+ }
+
 }
 
 
 /* MODE SELECTION */
 
 function selectMode(selected){
+
  mode=selected;
  showScreen("themes");
+
 }
 
 
-/* THEMES */
+/* BUILD THEMES */
 
 function buildThemes(){
+
  const list=document.getElementById("themeList");
+
  list.innerHTML="";
 
  Object.keys(themes).forEach(key=>{
+
   const item=themes[key];
+
   const button=document.createElement("button");
+
   button.className="theme-item";
 
-  if(key===theme)button.classList.add("selected");
+  if(key===theme){
+   button.classList.add("selected");
+  }
 
   button.innerHTML=`
    <span class="theme-icon">${item.icon}</span>
@@ -657,16 +879,23 @@ function buildThemes(){
   `;
 
   button.onclick=()=>{
+
    theme=key;
+
    document.querySelectorAll(".theme-item").forEach(b=>{
     b.classList.remove("selected");
    });
+
    button.classList.add("selected");
+
    playSound("flip");
+
   };
 
   list.appendChild(button);
+
  });
+
 }
 
 buildThemes();
@@ -675,39 +904,53 @@ buildThemes();
 /* START GAME */
 
 function beginGame(){
+
  clearTimeout(timer);
+
  score=0;
  streak=0;
  lives=3;
  round=0;
+
  playSound("start");
+
  document.getElementById("modeName").textContent=mode.toUpperCase();
+
  showScreen("game");
+
  nextRound();
+
 }
 
 
-/* SHUFFLE ARRAY */
+/* SHUFFLE */
 
 function shuffled(array){
+
  const result=[...array];
 
  for(let i=result.length-1;i>0;i--){
+
   const j=Math.floor(Math.random()*(i+1));
+
   [result[i],result[j]]=[result[j],result[i]];
+
  }
 
  return result;
+
 }
 
 
 /* CREATE CARD */
 
 function makeCard(card,index){
+
  const button=document.createElement("button");
 
  button.className="slot back";
  button.textContent="❔";
+
  button.dataset.card=card;
  button.dataset.index=index;
 
@@ -717,6 +960,7 @@ function makeCard(card,index){
  button.onclick=()=>chooseCard(button);
 
  return button;
+
 }
 
 
@@ -735,26 +979,41 @@ function nextRound(){
  locked=true;
 
  const deck=themes[theme].cards;
+
+ /* Every round has eight unique cards and one matching target. */
+
  currentCards=shuffled(deck);
+
  target=currentCards[Math.floor(Math.random()*currentCards.length)];
 
  const arena=document.getElementById("arena");
+
  arena.innerHTML="";
 
+ /* TARGET ALWAYS REMAINS VISIBLE IN THE CENTRE. */
+
  const targetBox=document.createElement("div");
+
  targetBox.className="target-box";
+
  targetBox.innerHTML=`
   <div class="target-icon">${target}</div>
   <div class="target-label">TARGET</div>
  `;
+
  arena.appendChild(targetBox);
+
+ /* CREATE EIGHT CARDS AROUND THE TARGET. */
 
  const buttons=[];
 
  currentCards.forEach((card,index)=>{
+
   const button=makeCard(card,index);
+
   arena.appendChild(button);
   buttons.push(button);
+
  });
 
 
@@ -763,10 +1022,12 @@ function nextRound(){
  if(mode==="classic"){
 
   document.getElementById("instruction").textContent="FIND THE MATCH";
+
   document.getElementById("message").textContent=
    "Find the card matching the centre target.";
 
   locked=false;
+
  }
 
 
@@ -775,122 +1036,92 @@ function nextRound(){
  if(mode==="quick"){
 
   document.getElementById("instruction").textContent="MEMORISE THE CARDS!";
+
   document.getElementById("message").textContent=
    "Remember where the target is!";
 
   buttons.forEach(button=>{
+
    button.classList.remove("back");
    button.classList.add("revealed");
+
    button.textContent=button.dataset.card;
+
   });
 
   timer=setTimeout(()=>{
 
    buttons.forEach(button=>{
+
     button.classList.remove("revealed");
     button.classList.add("back");
+
     button.textContent="❔";
+
    });
 
    document.getElementById("instruction").textContent="FIND THE MATCH";
+
    document.getElementById("message").textContent=
     "Now find the matching card!";
 
    locked=false;
 
   },1500);
+
  }
 
 
- /* PEEK AND SHUFFLE MODE - SLOW VISIBLE SHUFFLE */
+ /* PEEK AND SHUFFLE MODE */
 
  if(mode==="shuffle"){
 
   document.getElementById("instruction").textContent="MEMORISE BEFORE SHUFFLE!";
-  document.getElementById("message").textContent=
-   "Watch carefully! The cards will slowly shuffle.";
 
-  /* Reveal all eight cards. */
+  document.getElementById("message").textContent=
+   "Watch carefully! The cards will move.";
 
   buttons.forEach(button=>{
+
    button.classList.remove("back");
    button.classList.add("revealed");
-   button.textContent=button.dataset.card;
-  });
 
-  /* Give the player three seconds to memorise. */
+   button.textContent=button.dataset.card;
+
+  });
 
   timer=setTimeout(()=>{
 
-   document.getElementById("instruction").textContent="WATCH THE SHUFFLE!";
+   playSound("flip");
+
+   /* Shuffle the actual card positions. */
+
+   const newCards=shuffled(currentCards);
+
+   buttons.forEach((button,index)=>{
+
+    button.dataset.card=newCards[index];
+
+    button.classList.remove("revealed");
+    button.classList.add("back");
+
+    button.textContent="❔";
+
+   });
+
+   document.getElementById("instruction").textContent="FIND THE MATCH";
+
    document.getElementById("message").textContent=
-    "Follow the cards as they move!";
+    "The cards have moved! Find the target.";
 
-   let step=0;
-
-   function shuffleStep(){
-
-    if(step<5){
-
-     /* Pick two different card positions. */
-
-     let a=Math.floor(Math.random()*8);
-     let b=Math.floor(Math.random()*8);
-
-     while(b===a){
-      b=Math.floor(Math.random()*8);
-     }
-
-     const cardA=buttons[a];
-     const cardB=buttons[b];
-
-     /* Keep cards visible while they move. */
-
-     cardA.style.transition="left 1s ease-in-out, top 1s ease-in-out";
-     cardB.style.transition="left 1s ease-in-out, top 1s ease-in-out";
-
-     const oldLeft=cardA.style.left;
-     const oldTop=cardA.style.top;
-
-     cardA.style.left=cardB.style.left;
-     cardA.style.top=cardB.style.top;
-
-     cardB.style.left=oldLeft;
-     cardB.style.top=oldTop;
-
-     playSound("flip");
-
-     step++;
-
-     /* Wait for movement to finish before the next shuffle. */
-
-     timer=setTimeout(shuffleStep,1250);
-
-    }else{
-
-     /* Hide cards only after all five movements finish. */
-
-     buttons.forEach(button=>{
-      button.classList.remove("revealed");
-      button.classList.add("back");
-      button.textContent="❔";
-      button.style.transition="";
-     });
-
-     document.getElementById("instruction").textContent="FIND THE MATCH";
-     document.getElementById("message").textContent=
-      "The shuffle is complete! Find the target.";
-
-     locked=false;
-    }
-   }
-
-   shuffleStep();
+   locked=false;
 
   },3000);
+
  }
 
  updateStats();
+
 }
 
 
@@ -901,24 +1132,30 @@ function chooseCard(button){
  if(locked||button.disabled)return;
 
  locked=true;
+
  playSound("flip");
 
  const emoji=button.dataset.card;
 
  button.textContent=emoji;
+
  button.classList.remove("back");
  button.classList.add("revealed");
+
  button.disabled=true;
 
  if(emoji===target){
 
   button.classList.add("correct");
+
   streak++;
 
   const multiplier=1+Math.floor(streak/3)*.5;
+
   const points=Math.round(100*multiplier);
 
   score+=points;
+
   playSound("correct");
 
   document.getElementById("message").textContent=
@@ -927,16 +1164,19 @@ function chooseCard(button){
   updateStats();
 
   timer=setTimeout(()=>{
+
    if(round%5===0){
     showTierPopup();
    }else{
     nextRound();
    }
+
   },950);
 
  }else{
 
   button.classList.add("wrong");
+
   lives--;
   streak=0;
 
@@ -948,11 +1188,17 @@ function chooseCard(button){
   updateStats();
 
   if(lives<=0){
+
    timer=setTimeout(endGame,700);
+
   }else{
+
    locked=false;
+
   }
+
  }
+
 }
 
 
@@ -974,22 +1220,26 @@ function updateStats(){
 
  document.getElementById("chanceText").textContent=
   lives+" Chances";
+
 }
 
 
-/* POPUPS */
+/* POPUP SYSTEM */
 
 function openPopup(title,message,buttonText,action){
 
  document.getElementById("popupTitle").textContent=title;
+
  document.getElementById("popupText").textContent=message;
 
  const button=document.getElementById("popupButton");
+
  button.textContent=buttonText;
 
  popupAction=action;
 
  document.getElementById("popupOverlay").classList.remove("hidden");
+
 }
 
 document.getElementById("popupButton").onclick=()=>{
@@ -997,9 +1247,11 @@ document.getElementById("popupButton").onclick=()=>{
  document.getElementById("popupOverlay").classList.add("hidden");
 
  const action=popupAction;
+
  popupAction=null;
 
  if(action)action();
+
 };
 
 
@@ -1015,6 +1267,7 @@ function showTierPopup(){
   "NEXT TIER",
   nextRound
  );
+
 }
 
 
@@ -1032,6 +1285,7 @@ function showHelp(){
    locked=false;
   }
  );
+
 }
 
 
@@ -1040,12 +1294,17 @@ function showHelp(){
 function endGame(){
 
  clearTimeout(timer);
+
  locked=true;
 
  if(score>best){
+
   best=score;
+
   localStorage.setItem("ocpBest",best);
+
   document.getElementById("best").textContent=best;
+
  }
 
  openPopup(
@@ -1056,17 +1315,23 @@ function endGame(){
   "PLAY AGAIN",
   beginGame
  );
+
 }
 
 
 /* HOME */
 
 function goHome(){
+
  clearTimeout(timer);
+
  locked=true;
+
  showScreen("welcome");
+
 }
 
 </script>
+
 </body>
 </html>
