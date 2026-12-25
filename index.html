@@ -2,522 +2,1248 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ONE CARD PEEK</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d1b">
+
+<title>One Card Peek</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23090d1b'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%2338eaff' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='19' fill='%23000' stroke='%23935cff' stroke-width='5'/%3E%3C/svg%3E">
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
 
 body{
  margin:0;
  min-height:100vh;
- background:radial-gradient(ellipse at center,#101d3d,#030611 75%);
+ background:#10101f;
  color:white;
  font-family:Arial,sans-serif;
- text-align:center;
  overflow-x:hidden;
 }
 
-.hidden{display:none!important}
+button{
+ font-family:inherit;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+}
+
+.hidden{
+ display:none!important;
+}
 
 .screen{
  min-height:100vh;
- padding:25px 16px;
+ padding:22px 15px;
  display:flex;
  flex-direction:column;
  align-items:center;
- justify-content:center;
 }
 
 .logo{
- color:#62edff;
- font-size:38px;
+ font-size:35px;
  font-weight:900;
- letter-spacing:4px;
- text-shadow:0 0 12px #00d9ff,0 0 30px #0077ff;
+ letter-spacing:3px;
+ color:#48efff;
+ text-shadow:0 0 12px #00cfff,0 0 30px #008cff;
+ text-align:center;
 }
 
-.tagline{
- color:#a9c8ed;
- letter-spacing:2px;
+.sub{
+ color:#93a9c6;
  font-size:12px;
- margin-top:8px;
-}
-
-.universe{
- width:240px;
- height:240px;
- margin:35px auto;
- position:relative;
- display:grid;
- place-items:center;
-}
-
-.ring{
- position:absolute;
- width:220px;
- height:220px;
- border:3px solid #29dfff;
- border-radius:50%;
- box-shadow:0 0 20px #00cfff, inset 0 0 20px #00aaff;
- animation:rotate 7s linear infinite;
-}
-
-.ring.two{
- width:180px;
- height:180px;
- border-color:#a35cff;
- box-shadow:0 0 20px #8b4dff;
- animation:rotate 4s linear infinite reverse;
-}
-
-.blackhole{
- width:105px;
- height:105px;
- border-radius:50%;
- background:radial-gradient(circle,#000 42%,#07152f 58%,#16cfff 75%,transparent 78%);
- box-shadow:0 0 35px #00bfff,0 0 65px #754dff;
- animation:pulse 2s ease-in-out infinite;
- z-index:2;
-}
-
-.float{
- position:absolute;
- font-size:36px;
- filter:drop-shadow(0 0 10px #00cfff);
- animation:float 3s ease-in-out infinite;
-}
-.f1{top:0;left:12px}
-.f2{right:0;top:65px;animation-delay:.5s}
-.f3{bottom:0;left:25px;animation-delay:1s}
-.f4{right:18px;bottom:5px;animation-delay:1.5s}
-
-@keyframes rotate{
- to{transform:rotate(360deg)}
-}
-@keyframes pulse{
- 50%{transform:scale(1.12)}
-}
-@keyframes float{
- 50%{transform:translateY(-12px) rotate(8deg)}
-}
-
-button{
- cursor:pointer;
- border:1px solid #35dfff;
- border-radius:14px;
- padding:15px 20px;
- color:white;
- background:#101e3d;
- font-size:15px;
- font-weight:bold;
-}
-
-button:active{transform:scale(.96)}
-
-.primary{
- width:90%;
- max-width:340px;
- background:linear-gradient(100deg,#00cfff,#655bff);
- color:#020a1a;
- border:0;
- box-shadow:0 0 22px #008dff;
- font-size:18px;
- letter-spacing:2px;
-}
-
-.secondary{
- width:90%;
- max-width:340px;
- margin-top:12px;
-}
-
-.small{
- color:#8faed6;
- font-size:12px;
- margin-top:24px;
+ text-align:center;
 }
 
 .panel{
  width:100%;
  max-width:430px;
- background:rgba(13,28,57,.94);
- border:1px solid #28cfff;
- border-radius:20px;
- padding:22px;
+ padding:17px;
  margin:12px auto;
- box-shadow:0 0 20px #092d55;
+ background:#1a1b2e;
+ border:1px solid #39dce9;
+ border-radius:18px;
+ box-shadow:0 0 15px #101d3b;
 }
 
-h2{color:#57eaff}
+.primary{
+ width:100%;
+ max-width:340px;
+ border:0;
+ padding:16px;
+ border-radius:14px;
+ background:linear-gradient(100deg,#36e8e8,#5985ff);
+ color:#07101c;
+ font-weight:bold;
+ font-size:17px;
+ box-shadow:0 0 18px #00cfff;
+}
 
-.options{
+.secondary{
+ width:100%;
+ max-width:340px;
+ margin-top:10px;
+ padding:14px;
+ color:#55eaff;
+ background:#19233c;
+ border:1px solid #36d9e9;
+ border-radius:12px;
+ font-weight:bold;
+}
+
+button:active{
+ transform:scale(.96);
+}
+
+/* WELCOME */
+
+.welcome{
+ justify-content:center;
+ text-align:center;
+ background:
+ radial-gradient(circle at 50% 43%,#182b51,#10101f 65%);
+}
+
+.orbit{
+ position:relative;
+ width:240px;
+ height:240px;
+ margin:25px auto;
  display:grid;
- grid-template-columns:1fr;
- gap:12px;
+ place-items:center;
+}
+
+.orbit-ring{
+ position:absolute;
+ width:220px;
+ height:220px;
+ border:3px solid #35dfff;
+ border-radius:50%;
+ box-shadow:0 0 20px #00bfff;
+ animation:spin 8s linear infinite;
+}
+
+.orbit-ring.second{
+ width:170px;
+ height:170px;
+ border-color:#9b62ff;
+ animation:spin 5s linear infinite reverse;
+}
+
+.core{
+ width:95px;
+ height:95px;
+ border-radius:50%;
+ background:radial-gradient(circle,#000 35%,#12204a 60%,#22dfff 80%);
+ box-shadow:0 0 40px #00bfff;
+ animation:pulse 2s infinite;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.12)}
+}
+
+/* MODE AND THEME */
+
+.heading{
+ font-size:24px;
+ color:#51eaff;
+ text-align:center;
+ margin:12px;
 }
 
 .option{
- background:linear-gradient(120deg,#132a4d,#172044);
+ width:100%;
  padding:17px;
+ margin:7px 0;
+ border-radius:13px;
+ background:#20263d;
+ color:white;
+ border:1px solid #38dce9;
  text-align:left;
- border:1px solid #267da9;
+ font-weight:bold;
 }
 
-.option span{
+.option small{
  display:block;
- color:#9eb9dd;
- font-size:12px;
- margin-top:6px;
+ margin-top:7px;
+ color:#9eacc4;
  font-weight:normal;
 }
 
-.themes{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
+.theme-list{
+ width:100%;
+ max-width:430px;
 }
 
-.theme{padding:17px 5px}
-.theme.selected{background:#087c9b}
-
-.stats{
+.theme-item{
  display:flex;
- justify-content:space-around;
- gap:5px;
- color:#65eaff;
+ align-items:center;
+ gap:14px;
+ width:100%;
+ padding:12px;
+ margin:7px 0;
+ background:#1c2338;
+ color:white;
+ border:1px solid #3acfe2;
+ border-radius:13px;
+ text-align:left;
+}
+
+.theme-item.selected{
+ background:#163b50;
+ border:2px solid #4cf3ff;
+}
+
+.theme-icon{
+ font-size:29px;
+}
+
+.theme-name{
  font-weight:bold;
+}
+
+.theme-description{
+ display:block;
+ color:#aab7ce;
+ font-size:11px;
+ margin-top:4px;
+}
+
+/* GAME */
+
+.topbar{
+ width:100%;
+ max-width:430px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+ font-size:12px;
+ color:#55efff;
+}
+
+.stat{
+ text-align:center;
+}
+
+.stat strong{
+ display:block;
+ font-size:15px;
+}
+
+.lives{
+ color:#ff526d;
+ letter-spacing:2px;
+}
+
+.game-area{
+ width:100%;
+ max-width:430px;
+ background:#17182a;
+ border-radius:18px;
+ padding:12px 5px 18px;
+ margin-top:20px;
+}
+
+.arena{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(3,90px);
+ gap:7px;
+ max-width:360px;
+ margin:12px auto;
+ align-items:center;
+ justify-items:center;
+}
+
+.slot{
+ width:min(100%,70px);
+ height:75px;
+ border:2px solid #71849d;
+ border-radius:11px;
+ background:linear-gradient(145deg,#28364c,#172237);
+ color:white;
+ font-size:27px;
+ display:grid;
+ place-items:center;
+ box-shadow:0 3px 8px #080b18;
+ transition:transform .25s,background .25s;
+ position:relative;
+ overflow:hidden;
+}
+
+.slot.back{
+ background:
+ repeating-linear-gradient(45deg,#26374c,#26374c 5px,#1b2a3e 5px,#1b2a3e 10px);
+ color:transparent;
+}
+
+.slot.back:after{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px solid #637b94;
+ border-radius:5px;
+}
+
+.slot.revealed{
+ background:#263b50;
+ color:white;
+ border-color:#4beaff;
+ animation:flip .35s ease;
+}
+
+.slot.correct{
+ background:#126d53;
+ border-color:#50ffbb;
+ box-shadow:0 0 18px #00ff9d;
+}
+
+.slot.wrong{
+ background:#71334a;
+ border-color:#ff6587;
+}
+
+.slot:disabled{
+ opacity:1;
+}
+
+@keyframes flip{
+ from{transform:rotateY(90deg)}
+ to{transform:rotateY(0)}
+}
+
+.target-box{
+ grid-column:2;
+ grid-row:2;
+ width:80px;
+ height:85px;
+ border:2px solid #42e9ee;
+ border-radius:13px;
+ background:#102b39;
+ box-shadow:0 0 16px #00bfcf;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+}
+
+.target-icon{
+ font-size:39px;
+}
+
+.target-label{
+ color:#49e8e9;
+ font-size:10px;
+ font-weight:bold;
+ margin-top:3px;
+}
+
+.game-message{
+ color:#ffdf65;
+ min-height:25px;
+ text-align:center;
  font-size:13px;
 }
 
-.target{
- font-size:70px;
- margin:10px;
- min-height:90px;
+.help-button{
+ width:40px;
+ height:40px;
+ border:0;
+ border-radius:50%;
+ background:#ffe44b;
+ color:#282000;
+ font-size:20px;
+ font-weight:bold;
+ box-shadow:0 0 15px #ffe44b;
+ margin:12px auto;
+ display:block;
 }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
+/* GAME OVER AND POPUPS */
+
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#000c;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ z-index:20;
+}
+
+.popup{
  width:100%;
- max-width:350px;
- margin:18px auto;
+ max-width:340px;
+ background:#1a2034;
+ border:2px solid #42e9ee;
+ border-radius:20px;
+ padding:25px;
+ text-align:center;
+ box-shadow:0 0 25px #00bfff;
 }
 
-.card{
- height:85px;
- font-size:35px;
- background:linear-gradient(145deg,#203c69,#0a142d);
- border:2px solid #32dfff;
- box-shadow:0 0 12px #075d8b;
- transition:.25s;
+.popup h2{
+ color:#4cecff;
 }
 
-.card.correct{background:#087c54}
-.card.wrong{background:#922e47}
-
-.message{
- color:#ffe77a;
- min-height:25px;
+.popup button{
+ margin-top:12px;
 }
 
-.footer{
- color:#607ca7;
- font-size:11px;
- margin-top:25px;
+.settings-row{
+ display:flex;
+ justify-content:space-between;
+ padding:14px 0;
+ border-bottom:1px solid #35435a;
+}
+
+@media(max-width:350px){
+ .arena{
+  grid-template-rows:repeat(3,78px);
+  gap:4px;
+ }
+ .slot{
+  height:65px;
+  font-size:23px;
+ }
+ .target-box{
+  width:68px;
+  height:72px;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME SCREEN -->
-<section id="welcome" class="screen">
+<!-- WELCOME -->
 
- <div class="logo">ONE CARD<br>PEEK</div>
- <div class="tagline">ENTER THE MEMORY UNIVERSE</div>
-
- <div class="universe">
-  <div class="ring"></div>
-  <div class="ring two"></div>
-  <div class="blackhole"></div>
-  <div class="float f1">🃏</div>
-  <div class="float f2">✨</div>
-  <div class="float f3">🎴</div>
-  <div class="float f4">⭐</div>
- </div>
-
- <p>Remember the card.<br>Beat the universe.</p>
-
- <button class="primary" onclick="show('modes')">
- ▶ PLAY NOW
- </button>
-
- <button class="secondary" onclick="show('modes')">
- 🎮 GAME MODES
- </button>
-
- <button class="secondary" onclick="settings()">
- ⚙ SETTINGS
- </button>
-
- <div class="small">
- 🏆 BEST SCORE: <span id="best">0</span>
- </div>
-
- <div class="footer">ONE CARD PEEK • FUTURISTIC EDITION</div>
-</section>
-
-
-<!-- MODE SELECTION -->
-<section id="modes" class="screen hidden">
- <div class="logo">SELECT MODE</div>
-
- <div class="panel options">
-
-  <button class="option" onclick="chooseMode('classic')">
-   🃏 CLASSIC MODE
-   <span>Remember the target and find its match.</span>
-  </button>
-
-  <button class="option" onclick="chooseMode('quick')">
-   ⚡ QUICK PEEK
-   <span>Only a short moment to memorise the card.</span>
-  </button>
-
-  <button class="option" onclick="chooseMode('shuffle')">
-   🔀 PEEK & SHUFFLE
-   <span>Memorise the cards before they shuffle.</span>
-  </button>
-
- </div>
-
- <button class="secondary" onclick="show('welcome')">← BACK</button>
-</section>
-
-
-<!-- THEME SELECTION -->
-<section id="themes" class="screen hidden">
- <div class="logo">CHOOSE THEME</div>
-
- <div class="panel">
-  <div class="themes">
-   <button class="theme selected" onclick="setTheme('animals',this)">🐼<br>Animals</button>
-   <button class="theme" onclick="setTheme('space',this)">🚀<br>Space</button>
-   <button class="theme" onclick="setTheme('food',this)">🍕<br>Food</button>
-   <button class="theme" onclick="setTheme('ocean',this)">🌊<br>Ocean</button>
-   <button class="theme" onclick="setTheme('vehicles',this)">🚗<br>Vehicles</button>
-   <button class="theme" onclick="setTheme('nature',this)">🌳<br>Nature</button>
-   <button class="theme" onclick="setTheme('sports',this)">⚽<br>Sports</button>
-   <button class="theme" onclick="setTheme('fantasy',this)">🐉<br>Fantasy</button>
-  </div>
- </div>
-
- <button class="primary" onclick="startGame()">START CHALLENGE</button>
- <button class="secondary" onclick="show('modes')">← BACK</button>
-</section>
-
-
-<!-- GAME SCREEN -->
-<section id="game" class="screen hidden">
+<section id="welcome" class="screen welcome">
 
  <div class="logo">ONE CARD PEEK</div>
 
- <div class="panel stats">
-  <span>⭐ <b id="score">0</b></span>
-  <span>🔥 <b id="streak">0</b></span>
-  <span>❤️ <b id="lives">3</b></span>
-  <span>🏆 <b id="tier">1</b></span>
+ <p class="sub">FIND THE MATCH. MASTER YOUR MEMORY.</p>
+
+ <div class="orbit">
+  <div class="orbit-ring"></div>
+  <div class="orbit-ring second"></div>
+  <div class="core"></div>
  </div>
 
- <div class="panel">
-  <h2 id="roundTitle">MEMORISE THE CARD</h2>
-  <div class="target" id="target">🐼</div>
-  <p id="instruction">Remember this card!</p>
- </div>
+ <button class="primary" onclick="showScreen('modes')">
+  ▶ PLAY
+ </button>
 
- <div class="grid" id="grid"></div>
+ <button class="secondary" onclick="openSettings()">
+  ⚙ SETTINGS
+ </button>
 
- <div class="message" id="message"></div>
+ <p class="sub">🏆 BEST SCORE: <span id="best">0</span></p>
 
- <button class="secondary" onclick="show('welcome')">⌂ HOME</button>
 </section>
 
 
-<!-- GAME OVER -->
-<section id="over" class="screen hidden">
- <div class="logo">GAME OVER</div>
+<!-- MODES -->
+
+<section id="modes" class="screen hidden">
+
+ <div class="logo">SELECT MODE</div>
+
+ <p class="sub">Choose your challenge</p>
+
  <div class="panel">
-  <h2>🏆 YOUR SCORE</h2>
-  <h1 id="finalScore">0</h1>
-  <p id="resultText">Challenge completed!</p>
+
+  <button class="option" onclick="selectMode('classic')">
+   🃏 CLASSIC MODE
+   <small>Target stays in the centre. Find the matching hidden card.</small>
+  </button>
+
+  <button class="option" onclick="selectMode('quick')">
+   ⚡ QUICK PEEK
+   <small>All eight cards appear briefly for 1.5 seconds. Remember their positions, then find the target.</small>
+  </button>
+
+  <button class="option" onclick="selectMode('shuffle')">
+   🔀 PEEK & SHUFFLE
+   <small>Memorise all eight cards for 3 seconds. They change positions before you choose.</small>
+  </button>
+
  </div>
- <button class="primary" onclick="startGame()">PLAY AGAIN</button>
- <button class="secondary" onclick="show('welcome')">HOME</button>
+
+ <button class="secondary" onclick="showScreen('welcome')">
+  ← BACK
+ </button>
+
 </section>
+
+
+<!-- THEMES -->
+
+<section id="themes" class="screen hidden">
+
+ <div class="logo">CHOOSE YOUR CARDS</div>
+ <p class="sub">Pick a theme for this round</p>
+
+ <div class="theme-list" id="themeList"></div>
+
+ <button class="primary" onclick="beginGame()">
+  START GAME
+ </button>
+
+ <button class="secondary" onclick="showScreen('modes')">
+  ← BACK
+ </button>
+
+</section>
+
+
+<!-- GAME -->
+
+<section id="game" class="screen hidden">
+
+ <div class="topbar">
+
+  <div class="stat">
+   Score:
+   <strong id="score">0</strong>
+  </div>
+
+  <div class="stat">
+   Tier <strong id="tier">1</strong>
+  </div>
+
+  <div class="stat">
+   <span id="lives" class="lives">🔴 🔴 🔴</span>
+   <strong id="chanceText">3 Chances</strong>
+  </div>
+
+ </div>
+
+ <div class="topbar" style="margin-top:12px">
+  <div id="streak">Streak: 0 (x1.0)</div>
+  <div id="modeName">CLASSIC</div>
+ </div>
+
+ <div class="game-area">
+
+  <h3 id="instruction" class="heading">
+   FIND THE MATCH
+  </h3>
+
+  <div class="arena" id="arena">
+
+   <div class="target-box">
+    <div class="target-icon" id="target">🐼</div>
+    <div class="target-label">TARGET</div>
+   </div>
+
+  </div>
+
+  <div class="game-message" id="message">
+   Find the matching card!
+  </div>
+
+ </div>
+
+ <button class="help-button" onclick="showHelp()">?</button>
+
+ <button class="secondary" onclick="showScreen('welcome')">
+  ⌂ HOME
+ </button>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section id="settings" class="screen hidden">
+
+ <div class="logo">SETTINGS</div>
+
+ <div class="panel">
+
+  <div class="settings-row">
+   <span>Sound effects</span>
+   <input type="checkbox" id="soundToggle" checked onchange="soundEnabled=this.checked">
+  </div>
+
+  <div class="settings-row">
+   <span>Background music</span>
+   <input type="checkbox" id="musicToggle" onchange="toggleMusic(this.checked)">
+  </div>
+
+ </div>
+
+ <button class="secondary" onclick="showScreen('welcome')">
+  ← BACK
+ </button>
+
+</section>
+
+
+<!-- POPUP -->
+
+<div id="popupOverlay" class="overlay hidden">
+
+ <div class="popup">
+  <h2 id="popupTitle">GAME OVER</h2>
+  <p id="popupText"></p>
+  <button class="primary" id="popupButton" onclick="closePopup()">
+   CONTINUE
+  </button>
+ </div>
+
+</div>
 
 
 <script>
-const decks={
- animals:["🐼","🦁","🐯","🐸","🐵","🐶","🐱","🐻"],
- space:["🚀","🪐","🌙","⭐","☄️","👽","🌍","🛸"],
- food:["🍕","🍔","🍟","🍩","🍎","🍉","🍓","🍦"],
- ocean:["🐬","🦈","🐙","🐠","🦀","🐳","🦑","🐢"],
- vehicles:["🚗","🚕","🚙","🚌","🚓","🚑","🏎️","🚲"],
- nature:["🌳","🌻","🌵","🍀","🌺","🍁","🌴","🌷"],
- sports:["⚽","🏀","🏈","🎾","🏐","🏓","🏆","🥇"],
- fantasy:["🐉","🧙","🦄","🧚","🧛","🧞","🔮","🐲"]
+
+/* THEMES */
+
+const themes={
+ animals:{
+  name:"Cute Animals",
+  icon:"🐼",
+  description:"Cats, dogs, pandas & more",
+  cards:["🐼","🦁","🐯","🐸","🐵","🐶","🐱","🐻"]
+ },
+ space:{
+  name:"Space Voyage",
+  icon:"🚀",
+  description:"Planets, rockets & aliens",
+  cards:["🚀","🪐","🌙","⭐","☄️","👽","🌍","🛸"]
+ },
+ food:{
+  name:"Tasty Food",
+  icon:"🍕",
+  description:"Fruits, sushi, burgers & more",
+  cards:["🍕","🍔","🍟","🍩","🍎","🍉","🍓","🍦"]
+ },
+ ocean:{
+  name:"Ocean Life",
+  icon:"🐬",
+  description:"Fish, dolphins, turtles & more",
+  cards:["🐬","🦈","🐙","🐠","🦀","🐳","🦑","🐢"]
+ },
+ vehicles:{
+  name:"Vehicles",
+  icon:"🚗",
+  description:"Cars, planes, boats & trains",
+  cards:["🚗","🚕","🚙","🚌","🚓","🚑","🏎️","🚲"]
+ },
+ nature:{
+  name:"Nature",
+  icon:"🌳",
+  description:"Flowers, trees & plants",
+  cards:["🌳","🌻","🌵","🍀","🌺","🍁","🌴","🌷"]
+ },
+ sports:{
+  name:"Sports",
+  icon:"⚽",
+  description:"Sports and trophies",
+  cards:["⚽","🏀","🏈","🎾","🏐","🏓","🏆","🥇"]
+ },
+ fantasy:{
+  name:"Fantasy",
+  icon:"🐉",
+  description:"Magic, dragons & mystery",
+  cards:["🐉","🧙","🦄","🧚","🧛","🧞","🔮","🐲"]
+ }
 };
+
+
+/* GAME STATE */
 
 let mode="classic";
 let theme="animals";
-let score=0,streak=0,lives=3,round=0;
+
+let score=0;
+let streak=0;
+let lives=3;
+let round=0;
 let target="";
+let currentCards=[];
 let locked=true;
-let timer;
+let timer=null;
+
+let soundEnabled=true;
+let audioContext=null;
+let musicTimer=null;
 let best=Number(localStorage.getItem("ocpBest")||0);
 
 document.getElementById("best").textContent=best;
 
-function show(id){
+
+/* SOUND ENGINE */
+
+function playSound(type){
+
+ if(!soundEnabled)return;
+
+ try{
+
+  audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+
+  if(audioContext.state==="suspended"){
+   audioContext.resume();
+  }
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  let frequency=500;
+  let duration=.12;
+
+  if(type==="flip"){
+   frequency=350;
+   duration=.08;
+  }
+
+  if(type==="correct"){
+   frequency=850;
+   duration=.2;
+  }
+
+  if(type==="wrong"){
+   frequency=160;
+   duration=.3;
+  }
+
+  if(type==="start"){
+   frequency=650;
+   duration=.25;
+  }
+
+  oscillator.frequency.value=frequency;
+  oscillator.type="sine";
+
+  gain.gain.setValueAtTime(.12,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+duration);
+
+ }catch(e){}
+}
+
+
+/* MUSIC */
+
+function toggleMusic(enabled){
+
+ clearInterval(musicTimer);
+
+ if(!enabled)return;
+
+ musicTimer=setInterval(()=>{
+  if(!audioContext)return;
+
+  if(soundEnabled){
+   playSound("flip");
+  }
+ },3500);
+
+}
+
+
+/* SCREEN CONTROL */
+
+function showScreen(id){
+
  clearTimeout(timer);
- document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.add("hidden");
+ });
+
  document.getElementById(id).classList.remove("hidden");
+
+ if(id!=="game"){
+  locked=true;
+ }
 }
 
-function chooseMode(m){
- mode=m;
- show("themes");
+
+/* MODE SELECTION */
+
+function selectMode(selected){
+
+ mode=selected;
+
+ showScreen("themes");
 }
 
-function setTheme(t,button){
- theme=t;
- document.querySelectorAll(".theme").forEach(b=>b.classList.remove("selected"));
- button.classList.add("selected");
+
+/* BUILD THEME LIST */
+
+function buildThemes(){
+
+ const list=document.getElementById("themeList");
+
+ list.innerHTML="";
+
+ Object.keys(themes).forEach(key=>{
+
+  const item=themes[key];
+
+  const button=document.createElement("button");
+
+  button.className="theme-item";
+
+  if(key===theme){
+   button.classList.add("selected");
+  }
+
+  button.innerHTML=`
+   <span class="theme-icon">${item.icon}</span>
+   <span>
+    <span class="theme-name">${item.name}</span>
+    <span class="theme-description">${item.description}</span>
+   </span>
+  `;
+
+  button.onclick=()=>{
+
+   theme=key;
+
+   document.querySelectorAll(".theme-item").forEach(b=>{
+    b.classList.remove("selected");
+   });
+
+   button.classList.add("selected");
+
+   playSound("flip");
+  };
+
+  list.appendChild(button);
+
+ });
+
 }
 
-function settings(){
- alert("Sound and music settings will be added in a future update.");
-}
+buildThemes();
 
-function shuffle(a){
- return [...a].sort(()=>Math.random()-.5);
-}
 
-function updateStats(){
- document.getElementById("score").textContent=score;
- document.getElementById("streak").textContent=streak;
- document.getElementById("lives").textContent=lives;
- document.getElementById("tier").textContent=Math.floor(round/5)+1;
-}
+/* START GAME */
 
-function startGame(){
+function beginGame(){
+
  score=0;
  streak=0;
  lives=3;
  round=0;
+
+ playSound("start");
+
+ showScreen("game");
+
+ document.getElementById("modeName").textContent=mode.toUpperCase();
+
  updateStats();
- show("game");
+
  nextRound();
+
 }
 
+
+/* SHUFFLE */
+
+function shuffled(array){
+
+ const result=[...array];
+
+ for(let i=result.length-1;i>0;i--){
+
+  const j=Math.floor(Math.random()*(i+1));
+
+  [result[i],result[j]]=[result[j],result[i]];
+
+ }
+
+ return result;
+
+}
+
+
+/* CIRCULAR CARD POSITIONS */
+
+const positions=[
+ [1,1],
+ [1,2],
+ [2,3],
+ [3,3],
+ [3,2],
+ [3,1],
+ [2,1],
+ [1,0]
+];
+
+
+/* NEW ROUND */
+
 function nextRound(){
+
+ clearTimeout(timer);
+
  if(lives<=0){
   endGame();
   return;
  }
 
  round++;
+
  locked=true;
 
- let deck=decks[theme];
- let cards=shuffle(deck);
- target=cards[0];
+ const deck=themes[theme].cards;
 
- let grid=document.getElementById("grid");
- grid.innerHTML="";
+ target=deck[Math.floor(Math.random()*deck.length)];
+
+ currentCards=shuffled(deck);
 
  document.getElementById("target").textContent=target;
- document.getElementById("roundTitle").textContent="MEMORISE THE CARD";
- document.getElementById("instruction").textContent="Remember the target!";
+
  document.getElementById("message").textContent="";
 
- cards.forEach(emoji=>{
-  let b=document.createElement("button");
-  b.className="card";
-  b.textContent="❔";
-  b.onclick=()=>chooseCard(b,emoji);
-  grid.appendChild(b);
- });
+ const arena=document.getElementById("arena");
 
- let delay=mode==="quick"?1000:mode==="shuffle"?3000:2200;
+ arena.innerHTML="";
 
- if(mode==="shuffle"){
-  document.getElementById("instruction").textContent="Cards will shuffle! Remember the target.";
+ const targetBox=document.createElement("div");
+
+ targetBox.className="target-box";
+
+ targetBox.style.gridColumn="2";
+ targetBox.style.gridRow="2";
+
+ targetBox.innerHTML=`
+  <div class="target-icon" id="target">${target}</div>
+  <div class="target-label">TARGET</div>
+ `;
+
+ arena.appendChild(targetBox);
+
+ const buttons=[];
+
+ for(let i=0;i<8;i++){
+
+  const button=document.createElement("button");
+
+  button.className="slot back";
+
+  button.textContent="";
+
+  button.dataset.card=currentCards[i];
+
+  button.dataset.index=i;
+
+  button.style.gridColumn=positions[i][1]+1;
+  button.style.gridRow=positions[i][0];
+
+  button.onclick=()=>chooseCard(button);
+
+  arena.appendChild(button);
+
+  buttons.push(button);
+
  }
 
- timer=setTimeout(()=>{
-  document.getElementById("target").textContent="❔";
-  document.getElementById("roundTitle").textContent="FIND THE MATCH";
-  document.getElementById("instruction").textContent="Tap the matching card!";
 
-  if(mode==="shuffle"){
-   let buttons=[...grid.children];
-   let emojis=shuffle(cards);
-   buttons.forEach((b,i)=>{
-    b.dataset.emoji=emojis[i];
-   });
-  }else{
-   [...grid.children].forEach((b,i)=>b.dataset.emoji=cards[i]);
-  }
+ /* CLASSIC MODE */
 
-  [...grid.children].forEach(b=>{
-   b.onclick=()=>chooseCard(b,b.dataset.emoji);
+ if(mode==="classic"){
+
+  document.getElementById("instruction").textContent="FIND THE MATCH";
+
+  buttons.forEach(button=>{
+   button.textContent="❔";
   });
 
   locked=false;
- },delay);
+
+ }
+
+
+ /* QUICK PEEK */
+
+ if(mode==="quick"){
+
+  document.getElementById("instruction").textContent="MEMORISE THE CARDS!";
+
+  buttons.forEach(button=>{
+   button.classList.remove("back");
+   button.classList.add("revealed");
+   button.textContent=button.dataset.card;
+  });
+
+  timer=setTimeout(()=>{
+
+   buttons.forEach(button=>{
+    button.classList.remove("revealed");
+    button.classList.add("back");
+    button.textContent="❔";
+   });
+
+   document.getElementById("instruction").textContent="FIND THE MATCH";
+
+   locked=false;
+
+  },1500);
+
+ }
+
+
+ /* PEEK & SHUFFLE */
+
+ if(mode==="shuffle"){
+
+  document.getElementById("instruction").textContent="MEMORISE BEFORE SHUFFLE!";
+
+  buttons.forEach(button=>{
+   button.classList.remove("back");
+   button.classList.add("revealed");
+   button.textContent=button.dataset.card;
+  });
+
+  timer=setTimeout(()=>{
+
+   playSound("flip");
+
+   const newCards=shuffled(currentCards);
+
+   buttons.forEach((button,index)=>{
+
+    button.dataset.card=newCards[index];
+
+    button.classList.remove("revealed");
+    button.classList.add("back");
+
+    button.textContent="❔";
+
+   });
+
+   document.getElementById("instruction").textContent="FIND THE MATCH";
+
+   locked=false;
+
+  },3000);
+
+ }
 
  updateStats();
+
 }
 
-function chooseCard(button,emoji){
+
+/* SELECT CARD */
+
+function chooseCard(button){
+
  if(locked||button.disabled)return;
 
  locked=true;
- button.disabled=true;
+
+ playSound("flip");
+
+ const emoji=button.dataset.card;
+
  button.textContent=emoji;
 
+ button.classList.remove("back");
+ button.classList.add("revealed");
+
+ button.disabled=true;
+
  if(emoji===target){
+
   button.classList.add("correct");
-  score+=10+(streak*2);
+
   streak++;
-  document.getElementById("message").textContent="✨ PERFECT! +POINTS";
+
+  const multiplier=1+Math.floor(streak/3)*.5;
+
+  const points=Math.round(100*multiplier);
+
+  score+=points;
+
+  playSound("correct");
+
+  document.getElementById("message").textContent=
+   "✨ CORRECT! +"+points+" POINTS";
+
+  updateStats();
+
+  timer=setTimeout(()=>{
+
+   if(round%5===0){
+    showTierPopup();
+   }else{
+    nextRound();
+   }
+
+  },900);
+
  }else{
+
   button.classList.add("wrong");
+
   lives--;
+
   streak=0;
-  document.getElementById("message").textContent="❌ WRONG! TRY AGAIN";
+
+  playSound("wrong");
+
+  document.getElementById("message").textContent=
+   "❌ WRONG! TRY ANOTHER CARD";
+
+  updateStats();
+
+  if(lives<=0){
+
+   timer=setTimeout(endGame,700);
+
+  }else{
+
+   locked=false;
+
+  }
+
  }
 
- updateStats();
-
- timer=setTimeout(nextRound,1000);
 }
+
+
+/* STATISTICS */
+
+function updateStats(){
+
+ document.getElementById("score").textContent=score;
+
+ document.getElementById("tier").textContent=
+  Math.floor((round-1)/5)+1;
+
+ document.getElementById("streak").textContent=
+  "Streak: "+streak+" (x"+(1+Math.floor(streak/3)*.5).toFixed(1)+")";
+
+ document.getElementById("lives").textContent=
+  "🔴 ".repeat(lives)+"⚫ ".repeat(3-lives);
+
+ document.getElementById("chanceText").textContent=
+  lives+" Chances";
+
+}
+
+
+/* TIER POPUP */
+
+function showTierPopup(){
+
+ locked=true;
+
+ document.getElementById("popupTitle").textContent=
+  "🏆 TIER COMPLETED!";
+
+ document.getElementById("popupText").textContent=
+  "Amazing! You completed Tier "+Math.floor(round/5)+".";
+
+ document.getElementById("popupButton").textContent="NEXT TIER";
+
+ document.getElementById("popupOverlay").classList.remove("hidden");
+
+}
+
+
+/* HELP */
+
+function showHelp(){
+
+ locked=true;
+
+ document.getElementById("popupTitle").textContent="HOW TO PLAY";
+
+ document.getElementById("popupText").textContent=
+  "Look at the target in the centre. Find its matching card among the eight surrounding cards. Quick Peek gives you a short preview. Peek & Shuffle moves the cards after the preview. You have three chances.";
+
+ document.getElementById("popupButton").textContent="GOT IT";
+
+ document.getElementById("popupOverlay").classList.remove("hidden");
+
+}
+
+
+/* CLOSE POPUP */
+
+function closePopup(){
+
+ document.getElementById("popupOverlay").classList.add("hidden");
+
+ if(lives<=0){
+  endGame();
+ }else{
+  nextRound();
+ }
+
+}
+
+
+/* GAME OVER */
 
 function endGame(){
+
  clearTimeout(timer);
+
+ locked=true;
+
  if(score>best){
+
   best=score;
+
   localStorage.setItem("ocpBest",best);
+
   document.getElementById("best").textContent=best;
+
  }
- document.getElementById("finalScore").textContent=score;
- document.getElementById("resultText").textContent=
-  "You reached Tier "+Math.floor(round/5+1)+"!";
- show("over");
+
+ document.getElementById("popupTitle").textContent="GAME OVER";
+
+ document.getElementById("popupText").innerHTML=
+  "Final Score: <b>"+score+"</b><br>"+
+  "Best Score: <b>"+best+"</b><br>"+
+  "Tier Reached: <b>"+Math.floor((round-1)/5+1)+"</b>";
+
+ document.getElementById("popupButton").textContent="PLAY AGAIN";
+
+ document.getElementById("popupButton").onclick=()=>{
+
+  document.getElementById("popupOverlay").classList.add("hidden");
+
+  beginGame();
+
+ };
+
+ document.getElementById("popupOverlay").classList.remove("hidden");
+
 }
+
+
+/* SETTINGS */
+
+function openSettings(){
+
+ showScreen("settings");
+
+}
+
 </script>
 
 </body>
