@@ -7,148 +7,356 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  min-height:100vh;
- padding:20px;
- background:radial-gradient(circle at top,#202b58,#050713 75%);
+ background:radial-gradient(ellipse at center,#101d3d,#030611 75%);
  color:white;
  font-family:Arial,sans-serif;
  text-align:center;
+ overflow-x:hidden;
 }
-h1{
- color:#48eaff;
- font-size:34px;
- text-shadow:0 0 18px #00cfff;
- margin:12px 0;
+
+.hidden{display:none!important}
+
+.screen{
+ min-height:100vh;
+ padding:25px 16px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
 }
-.subtitle{color:#b9c9e8}
-.panel{
- background:#111a31;
- border:1px solid #48eaff;
- border-radius:18px;
- padding:18px;
- margin:15px auto;
- max-width:450px;
+
+.logo{
+ color:#62edff;
+ font-size:38px;
+ font-weight:900;
+ letter-spacing:4px;
+ text-shadow:0 0 12px #00d9ff,0 0 30px #0077ff;
 }
+
+.tagline{
+ color:#a9c8ed;
+ letter-spacing:2px;
+ font-size:12px;
+ margin-top:8px;
+}
+
+.universe{
+ width:240px;
+ height:240px;
+ margin:35px auto;
+ position:relative;
+ display:grid;
+ place-items:center;
+}
+
+.ring{
+ position:absolute;
+ width:220px;
+ height:220px;
+ border:3px solid #29dfff;
+ border-radius:50%;
+ box-shadow:0 0 20px #00cfff, inset 0 0 20px #00aaff;
+ animation:rotate 7s linear infinite;
+}
+
+.ring.two{
+ width:180px;
+ height:180px;
+ border-color:#a35cff;
+ box-shadow:0 0 20px #8b4dff;
+ animation:rotate 4s linear infinite reverse;
+}
+
+.blackhole{
+ width:105px;
+ height:105px;
+ border-radius:50%;
+ background:radial-gradient(circle,#000 42%,#07152f 58%,#16cfff 75%,transparent 78%);
+ box-shadow:0 0 35px #00bfff,0 0 65px #754dff;
+ animation:pulse 2s ease-in-out infinite;
+ z-index:2;
+}
+
+.float{
+ position:absolute;
+ font-size:36px;
+ filter:drop-shadow(0 0 10px #00cfff);
+ animation:float 3s ease-in-out infinite;
+}
+.f1{top:0;left:12px}
+.f2{right:0;top:65px;animation-delay:.5s}
+.f3{bottom:0;left:25px;animation-delay:1s}
+.f4{right:18px;bottom:5px;animation-delay:1.5s}
+
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+@keyframes pulse{
+ 50%{transform:scale(1.12)}
+}
+@keyframes float{
+ 50%{transform:translateY(-12px) rotate(8deg)}
+}
+
 button{
- border:0;
- border-radius:12px;
- padding:13px;
- font-size:16px;
  cursor:pointer;
+ border:1px solid #35dfff;
+ border-radius:14px;
+ padding:15px 20px;
+ color:white;
+ background:#101e3d;
+ font-size:15px;
  font-weight:bold;
 }
+
+button:active{transform:scale(.96)}
+
+.primary{
+ width:90%;
+ max-width:340px;
+ background:linear-gradient(100deg,#00cfff,#655bff);
+ color:#020a1a;
+ border:0;
+ box-shadow:0 0 22px #008dff;
+ font-size:18px;
+ letter-spacing:2px;
+}
+
+.secondary{
+ width:90%;
+ max-width:340px;
+ margin-top:12px;
+}
+
+.small{
+ color:#8faed6;
+ font-size:12px;
+ margin-top:24px;
+}
+
+.panel{
+ width:100%;
+ max-width:430px;
+ background:rgba(13,28,57,.94);
+ border:1px solid #28cfff;
+ border-radius:20px;
+ padding:22px;
+ margin:12px auto;
+ box-shadow:0 0 20px #092d55;
+}
+
+h2{color:#57eaff}
+
+.options{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:12px;
+}
+
+.option{
+ background:linear-gradient(120deg,#132a4d,#172044);
+ padding:17px;
+ text-align:left;
+ border:1px solid #267da9;
+}
+
+.option span{
+ display:block;
+ color:#9eb9dd;
+ font-size:12px;
+ margin-top:6px;
+ font-weight:normal;
+}
+
 .themes{
  display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
 }
-.theme{
- background:#172443;
- color:white;
- border:1px solid #48eaff;
-}
-.theme.active{background:#087c9b}
+
+.theme{padding:17px 5px}
+.theme.selected{background:#087c9b}
+
 .stats{
  display:flex;
  justify-content:space-around;
- color:#48eaff;
+ gap:5px;
+ color:#65eaff;
  font-weight:bold;
+ font-size:13px;
 }
-.peek{
- font-size:75px;
- padding:20px;
- min-height:130px;
+
+.target{
+ font-size:70px;
+ margin:10px;
+ min-height:90px;
 }
+
 .grid{
  display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
- max-width:450px;
- margin:15px auto;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ width:100%;
+ max-width:350px;
+ margin:18px auto;
 }
+
 .card{
- height:90px;
- background:linear-gradient(145deg,#263b69,#10172e);
- border:2px solid #48eaff;
- color:white;
+ height:85px;
  font-size:35px;
- box-shadow:0 0 10px #153c75;
- transition:transform .2s;
+ background:linear-gradient(145deg,#203c69,#0a142d);
+ border:2px solid #32dfff;
+ box-shadow:0 0 12px #075d8b;
+ transition:.25s;
 }
-.card:active{transform:scale(.94)}
+
 .card.correct{background:#087c54}
 .card.wrong{background:#922e47}
-.card:disabled{cursor:default}
-.play{
- width:100%;
- background:linear-gradient(90deg,#24d6e9,#7777ff);
- color:#071024;
- margin-top:12px;
-}
-.hidden{display:none}
+
 .message{
  color:#ffe77a;
  min-height:25px;
- font-weight:bold;
 }
-@media(max-width:380px){
- .card{height:75px;font-size:29px}
- h1{font-size:28px}
+
+.footer{
+ color:#607ca7;
+ font-size:11px;
+ margin-top:25px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>ONE CARD PEEK</h1>
-<p class="subtitle">Remember the card. Find the match!</p>
+<!-- WELCOME SCREEN -->
+<section id="welcome" class="screen">
 
-<section id="home" class="panel">
-<h3>CHOOSE YOUR THEME</h3>
+ <div class="logo">ONE CARD<br>PEEK</div>
+ <div class="tagline">ENTER THE MEMORY UNIVERSE</div>
 
-<div class="themes">
-<button class="theme active" onclick="setTheme('animals',this)">🐼 Animals</button>
-<button class="theme" onclick="setTheme('space',this)">🚀 Space</button>
-<button class="theme" onclick="setTheme('food',this)">🍕 Food</button>
-<button class="theme" onclick="setTheme('ocean',this)">🌊 Ocean</button>
-<button class="theme" onclick="setTheme('vehicles',this)">🚗 Vehicles</button>
-<button class="theme" onclick="setTheme('nature',this)">🌳 Nature</button>
-</div>
+ <div class="universe">
+  <div class="ring"></div>
+  <div class="ring two"></div>
+  <div class="blackhole"></div>
+  <div class="float f1">🃏</div>
+  <div class="float f2">✨</div>
+  <div class="float f3">🎴</div>
+  <div class="float f4">⭐</div>
+ </div>
 
-<button class="play" onclick="startGame()">▶ START GAME</button>
+ <p>Remember the card.<br>Beat the universe.</p>
+
+ <button class="primary" onclick="show('modes')">
+ ▶ PLAY NOW
+ </button>
+
+ <button class="secondary" onclick="show('modes')">
+ 🎮 GAME MODES
+ </button>
+
+ <button class="secondary" onclick="settings()">
+ ⚙ SETTINGS
+ </button>
+
+ <div class="small">
+ 🏆 BEST SCORE: <span id="best">0</span>
+ </div>
+
+ <div class="footer">ONE CARD PEEK • FUTURISTIC EDITION</div>
 </section>
 
-<section id="game" class="hidden">
 
-<div class="panel stats">
-<span>⭐ Score: <b id="score">0</b></span>
-<span>🔥 Streak: <b id="streak">0</b></span>
-<span>❤️ Lives: <b id="lives">3</b></span>
-</div>
+<!-- MODE SELECTION -->
+<section id="modes" class="screen hidden">
+ <div class="logo">SELECT MODE</div>
 
-<div class="panel">
-<h3 id="roundTitle">MEMORISE THIS CARD!</h3>
-<div class="peek" id="peek">🐼</div>
-<p id="instruction">Remember this card!</p>
-</div>
+ <div class="panel options">
 
-<div class="grid" id="grid"></div>
-<p class="message" id="message"></p>
+  <button class="option" onclick="chooseMode('classic')">
+   🃏 CLASSIC MODE
+   <span>Remember the target and find its match.</span>
+  </button>
 
-<button class="play" onclick="startGame()">↻ RESTART GAME</button>
-<button class="theme" onclick="goHome()">HOME</button>
+  <button class="option" onclick="chooseMode('quick')">
+   ⚡ QUICK PEEK
+   <span>Only a short moment to memorise the card.</span>
+  </button>
 
+  <button class="option" onclick="chooseMode('shuffle')">
+   🔀 PEEK & SHUFFLE
+   <span>Memorise the cards before they shuffle.</span>
+  </button>
+
+ </div>
+
+ <button class="secondary" onclick="show('welcome')">← BACK</button>
 </section>
 
-<section id="over" class="panel hidden">
-<h2>🏆 GAME OVER</h2>
-<h3>Your final score</h3>
-<h1 id="finalScore">0</h1>
-<button class="play" onclick="startGame()">PLAY AGAIN</button>
-<button class="theme" onclick="goHome()">HOME</button>
+
+<!-- THEME SELECTION -->
+<section id="themes" class="screen hidden">
+ <div class="logo">CHOOSE THEME</div>
+
+ <div class="panel">
+  <div class="themes">
+   <button class="theme selected" onclick="setTheme('animals',this)">🐼<br>Animals</button>
+   <button class="theme" onclick="setTheme('space',this)">🚀<br>Space</button>
+   <button class="theme" onclick="setTheme('food',this)">🍕<br>Food</button>
+   <button class="theme" onclick="setTheme('ocean',this)">🌊<br>Ocean</button>
+   <button class="theme" onclick="setTheme('vehicles',this)">🚗<br>Vehicles</button>
+   <button class="theme" onclick="setTheme('nature',this)">🌳<br>Nature</button>
+   <button class="theme" onclick="setTheme('sports',this)">⚽<br>Sports</button>
+   <button class="theme" onclick="setTheme('fantasy',this)">🐉<br>Fantasy</button>
+  </div>
+ </div>
+
+ <button class="primary" onclick="startGame()">START CHALLENGE</button>
+ <button class="secondary" onclick="show('modes')">← BACK</button>
 </section>
+
+
+<!-- GAME SCREEN -->
+<section id="game" class="screen hidden">
+
+ <div class="logo">ONE CARD PEEK</div>
+
+ <div class="panel stats">
+  <span>⭐ <b id="score">0</b></span>
+  <span>🔥 <b id="streak">0</b></span>
+  <span>❤️ <b id="lives">3</b></span>
+  <span>🏆 <b id="tier">1</b></span>
+ </div>
+
+ <div class="panel">
+  <h2 id="roundTitle">MEMORISE THE CARD</h2>
+  <div class="target" id="target">🐼</div>
+  <p id="instruction">Remember this card!</p>
+ </div>
+
+ <div class="grid" id="grid"></div>
+
+ <div class="message" id="message"></div>
+
+ <button class="secondary" onclick="show('welcome')">⌂ HOME</button>
+</section>
+
+
+<!-- GAME OVER -->
+<section id="over" class="screen hidden">
+ <div class="logo">GAME OVER</div>
+ <div class="panel">
+  <h2>🏆 YOUR SCORE</h2>
+  <h1 id="finalScore">0</h1>
+  <p id="resultText">Challenge completed!</p>
+ </div>
+ <button class="primary" onclick="startGame()">PLAY AGAIN</button>
+ <button class="secondary" onclick="show('welcome')">HOME</button>
+</section>
+
 
 <script>
 const decks={
@@ -156,43 +364,55 @@ const decks={
  space:["🚀","🪐","🌙","⭐","☄️","👽","🌍","🛸"],
  food:["🍕","🍔","🍟","🍩","🍎","🍉","🍓","🍦"],
  ocean:["🐬","🦈","🐙","🐠","🦀","🐳","🦑","🐢"],
- vehicles:["🚗","🚕","🚙","🚌","🚓","🚑","🚀","🏎️"],
- nature:["🌳","🌻","🌵","🍀","🌺","🍁","🌴","🌷"]
+ vehicles:["🚗","🚕","🚙","🚌","🚓","🚑","🏎️","🚲"],
+ nature:["🌳","🌻","🌵","🍀","🌺","🍁","🌴","🌷"],
+ sports:["⚽","🏀","🏈","🎾","🏐","🏓","🏆","🥇"],
+ fantasy:["🐉","🧙","🦄","🧚","🧛","🧞","🔮","🐲"]
 };
 
+let mode="classic";
 let theme="animals";
-let score=0,streak=0,lives=3;
+let score=0,streak=0,lives=3,round=0;
 let target="";
 let locked=true;
-let round=0;
 let timer;
+let best=Number(localStorage.getItem("ocpBest")||0);
 
-function setTheme(name,button){
- theme=name;
- document.querySelectorAll(".theme").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
-}
+document.getElementById("best").textContent=best;
 
 function show(id){
- document.getElementById("home").classList.add("hidden");
- document.getElementById("game").classList.add("hidden");
- document.getElementById("over").classList.add("hidden");
+ clearTimeout(timer);
+ document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
 }
 
-function goHome(){
- clearTimeout(timer);
- show("home");
+function chooseMode(m){
+ mode=m;
+ show("themes");
+}
+
+function setTheme(t,button){
+ theme=t;
+ document.querySelectorAll(".theme").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+}
+
+function settings(){
+ alert("Sound and music settings will be added in a future update.");
+}
+
+function shuffle(a){
+ return [...a].sort(()=>Math.random()-.5);
 }
 
 function updateStats(){
  document.getElementById("score").textContent=score;
  document.getElementById("streak").textContent=streak;
  document.getElementById("lives").textContent=lives;
+ document.getElementById("tier").textContent=Math.floor(round/5)+1;
 }
 
 function startGame(){
- clearTimeout(timer);
  score=0;
  streak=0;
  lives=3;
@@ -200,10 +420,6 @@ function startGame(){
  updateStats();
  show("game");
  nextRound();
-}
-
-function shuffle(array){
- return array.sort(()=>Math.random()-.5);
 }
 
 function nextRound(){
@@ -215,46 +431,69 @@ function nextRound(){
  round++;
  locked=true;
 
- const deck=decks[theme];
- target=deck[Math.floor(Math.random()*deck.length)];
+ let deck=decks[theme];
+ let cards=shuffle(deck);
+ target=cards[0];
 
- document.getElementById("roundTitle").textContent="MEMORISE THIS CARD!";
- document.getElementById("peek").textContent=target;
- document.getElementById("instruction").textContent="Look carefully...";
- document.getElementById("message").textContent="";
-
- const cards=shuffle([...deck]);
- const grid=document.getElementById("grid");
+ let grid=document.getElementById("grid");
  grid.innerHTML="";
 
- cards.forEach((emoji,index)=>{
-  const button=document.createElement("button");
-  button.className="card";
-  button.textContent="❔";
-  button.onclick=()=>chooseCard(button,emoji);
-  grid.appendChild(button);
+ document.getElementById("target").textContent=target;
+ document.getElementById("roundTitle").textContent="MEMORISE THE CARD";
+ document.getElementById("instruction").textContent="Remember the target!";
+ document.getElementById("message").textContent="";
+
+ cards.forEach(emoji=>{
+  let b=document.createElement("button");
+  b.className="card";
+  b.textContent="❔";
+  b.onclick=()=>chooseCard(b,emoji);
+  grid.appendChild(b);
  });
 
+ let delay=mode==="quick"?1000:mode==="shuffle"?3000:2200;
+
+ if(mode==="shuffle"){
+  document.getElementById("instruction").textContent="Cards will shuffle! Remember the target.";
+ }
+
  timer=setTimeout(()=>{
-  document.getElementById("peek").textContent="❔";
-  document.getElementById("roundTitle").textContent="FIND YOUR CARD!";
+  document.getElementById("target").textContent="❔";
+  document.getElementById("roundTitle").textContent="FIND THE MATCH";
   document.getElementById("instruction").textContent="Tap the matching card!";
+
+  if(mode==="shuffle"){
+   let buttons=[...grid.children];
+   let emojis=shuffle(cards);
+   buttons.forEach((b,i)=>{
+    b.dataset.emoji=emojis[i];
+   });
+  }else{
+   [...grid.children].forEach((b,i)=>b.dataset.emoji=cards[i]);
+  }
+
+  [...grid.children].forEach(b=>{
+   b.onclick=()=>chooseCard(b,b.dataset.emoji);
+  });
+
   locked=false;
- },1800);
+ },delay);
+
+ updateStats();
 }
 
 function chooseCard(button,emoji){
- if(locked || button.disabled)return;
+ if(locked||button.disabled)return;
 
  locked=true;
- button.textContent=emoji;
  button.disabled=true;
+ button.textContent=emoji;
 
  if(emoji===target){
   button.classList.add("correct");
-  score+=10;
+  score+=10+(streak*2);
   streak++;
-  document.getElementById("message").textContent="✨ CORRECT! +10 POINTS";
+  document.getElementById("message").textContent="✨ PERFECT! +POINTS";
  }else{
   button.classList.add("wrong");
   lives--;
@@ -264,16 +503,19 @@ function chooseCard(button,emoji){
 
  updateStats();
 
- if(lives<=0){
-  timer=setTimeout(endGame,1000);
- }else{
-  timer=setTimeout(nextRound,1100);
- }
+ timer=setTimeout(nextRound,1000);
 }
 
 function endGame(){
  clearTimeout(timer);
+ if(score>best){
+  best=score;
+  localStorage.setItem("ocpBest",best);
+  document.getElementById("best").textContent=best;
+ }
  document.getElementById("finalScore").textContent=score;
+ document.getElementById("resultText").textContent=
+  "You reached Tier "+Math.floor(round/5+1)+"!";
  show("over");
 }
 </script>
