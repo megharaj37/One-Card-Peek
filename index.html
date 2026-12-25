@@ -419,54 +419,9 @@ button:active{transform:scale(.96)}
   </button>
 
   <button class="option" onclick="selectMode('shuffle')">
-   🔀 PEEK & SHUFFLE
-   <small>See all eight cards for 3 seconds. Watch them shuffle slowly before finding the target.</small>
-  </button>
-
- </div>
-
- <button class="secondary" onclick="showScreen('welcome')">← BACK</button>
-</section>
-
-
-<section id="themes" class="screen hidden">
- <div class="logo">CHOOSE YOUR CARDS</div>
- <p class="sub">Pick a theme</p>
-
- <div class="theme-list" id="themeList"></div>
-
- <button class="primary" onclick="beginGame()">START GAME</button>
- <button class="secondary" onclick="showScreen('modes')">← BACK</button>
-</section>
-
-
-<section id="game" class="screen hidden">
-
- <div class="topbar">
-  <div class="stat">Score:<strong id="score">0</strong></div>
-  <div class="stat">Tier<strong id="tier">1</strong></div>
-  <div class="stat">
-   <span id="lives" class="lives">🔴 🔴 🔴</span>
-   <strong id="chanceText">3 Chances</strong>
-  </div>
- </div>
-
- <div class="topbar" style="margin-top:12px">
-  <div id="streak">Streak: 0 (x1.0)</div>
-  <div id="modeName">CLASSIC</div>
- </div>
-
- <div class="game-area">
-  <h3 id="instruction" class="heading">FIND THE MATCH</h3>
-
-  <div class="arena" id="arena">
-   <div class="target-box">
-    <div class="target-icon" id="target">🐼</div>
-    <div class="target-label">TARGET</div>
-   </div>
-  </div>
-
-  <div class="game-message" id="message">
+  🔀 PEEK &amp; SHUFFLE
+  <small>Watch the cards as they slowly shuffle. Follow the target card!</small>
+</button>
    Find the matching card!
   </div>
  </div>
